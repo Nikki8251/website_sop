@@ -1,0 +1,335 @@
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--border:#e8e5df;
+  --text-primary:#1a1916;--text-secondary:#6b6860;--text-muted:#a8a49e;
+  --accent:#1a1916;
+  --green:#2d6a4f;--green-bg:#edf7f1;
+  --amber:#92500a;--amber-bg:#fdf3e3;
+  --red:#8b2020;--red-bg:#fdf0f0;
+  --blue:#1a4a7a;--blue-bg:#eef3fb;
+  --gray:#4a4845;--gray-bg:#f2f1ee;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-primary)}
+.outer{max-width:900px;margin:0 auto;padding:2rem 2rem 3rem}
+.header{margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end}
+.header-left{}
+.logo{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);letter-spacing:.12em;text-transform:uppercase}
+.pg-title{font-size:26px;font-weight:300;color:var(--text-primary);letter-spacing:-.02em;line-height:1.2;margin-top:4px}
+.pg-title span{font-weight:500}
+.pg-sub{font-size:13px;color:var(--text-secondary);margin-top:6px;line-height:1.6}
+.lang-switch{display:flex;gap:4px;flex-shrink:0;align-self:flex-start;margin-top:4px}
+.lang-btn{padding:4px 12px;font-size:12px;font-weight:500;border:1px solid var(--border);border-radius:2px;background:var(--surface);color:var(--text-secondary);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.lang-btn:hover{border-color:#bbb;color:var(--text-primary)}
+.lang-btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:2rem}
+.nb{padding:5px 14px;font-size:12px;font-weight:400;font-family:'DM Sans',sans-serif;border:1px solid var(--border);border-radius:2px;background:var(--surface);color:var(--text-secondary);cursor:pointer;transition:all .15s;letter-spacing:.01em}
+.nb:hover{border-color:#bbb;color:var(--text-primary)}
+.nb.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{display:none;animation:fadein .2s ease}.panel.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.sec-line{flex:1;height:1px;background:var(--border)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.75rem}
+.chip{padding:5px 12px;border:1px solid var(--border);border-radius:2px;font-size:12px;color:var(--text-secondary);background:var(--surface)}
+.chip strong{font-weight:500;color:var(--text-primary);margin-right:4px}
+.steps{display:flex;margin-bottom:2rem;overflow-x:auto;padding-bottom:4px}
+.step{flex:1;min-width:110px;padding:14px 14px 12px;background:var(--surface);border:1px solid var(--border);border-right:none;position:relative}
+.step:first-child{border-radius:2px 0 0 2px}
+.step:last-child{border-right:1px solid var(--border);border-radius:0 2px 2px 0}
+.step-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--text-muted);margin-bottom:8px}
+.step-who{font-size:11px;font-weight:500;color:var(--text-secondary);margin-bottom:4px;letter-spacing:.01em}
+.step-what{font-size:12px;color:var(--text-primary);line-height:1.45}
+.step.accent{background:var(--accent);border-color:var(--accent)}
+.step.accent .step-num{color:rgba(255,255,255,.4)}
+.step.accent .step-who{color:rgba(255,255,255,.7)}
+.step.accent .step-what{color:#fff}
+.step.caution{background:var(--amber-bg);border-color:#e8c97a}
+.step.caution .step-who{color:var(--amber)}
+.step.nikki{background:var(--gray-bg);border-color:#d4d1cb}
+.step.nikki .step-who{color:var(--gray)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1.75rem}
+.card{padding:14px 16px;border:1px solid var(--border);border-radius:2px;background:var(--surface);transition:border-color .15s}
+.card:hover{border-color:#bbb}
+.card-name{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:3px}
+.card-desc{font-size:12px;color:var(--text-secondary);line-height:1.5}
+.note{padding:12px 16px;background:var(--blue-bg);border-left:3px solid var(--blue);border-radius:0 2px 2px 0;margin-bottom:1.75rem;font-size:13px;color:var(--text-primary);line-height:1.65}
+.warn-box{padding:12px 16px;background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:0 2px 2px 0;margin-bottom:1.75rem;font-size:13px;color:var(--text-primary);line-height:1.65}
+.tw{overflow-x:auto;margin-bottom:1.75rem}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+thead tr{border-bottom:1px solid var(--border)}
+th{padding:8px 12px;text-align:left;font-family:'DM Mono',monospace;font-size:10px;font-weight:400;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase}
+td{padding:10px 12px;color:var(--text-primary);border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#fafaf8}
+.pill{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:2px;letter-spacing:.01em}
+.p-green{background:var(--green-bg);color:var(--green)}
+.p-amber{background:var(--amber-bg);color:var(--amber)}
+.p-red{background:var(--red-bg);color:var(--red)}
+.p-blue{background:var(--blue-bg);color:var(--blue)}
+.p-gray{background:var(--gray-bg);color:var(--gray)}
+.p-purple{background:#f0ebfb;color:#5b3fa6}
+</style>
+
+<div class="outer">
+<div class="header">
+  <div class="header-left">
+    <div class="logo">Zero Markets · Content Operations</div>
+    <div class="pg-title">Website Update <span>SOP</span></div>
+    <div class="pg-sub" id="sub-desc">All updates are initiated via a Jira ticket. Every ticket must include the reason for the change.</div>
+  </div>
+  <div class="lang-switch">
+    <button class="lang-btn on" onclick="setLang('en',this)">EN</button>
+    <button class="lang-btn" onclick="setLang('zh',this)">中文</button>
+  </div>
+</div>
+
+<div class="nav" id="nav-bar">
+  <button class="nb on" onclick="go(this,'p-home')"><span class="t" data-en="Overview" data-zh="总览">Overview</span></button>
+  <button class="nb" onclick="go(this,'p-landing')"><span class="t" data-en="New Landing Page Development" data-zh="新落地页开发">New Landing Page Development</span></button>
+  <button class="nb" onclick="go(this,'p-compliance')"><span class="t" data-en="Compliance Related Update" data-zh="合规相关更新">Compliance Related Update</span></button>
+  <button class="nb" onclick="go(this,'p-holiday')"><span class="t" data-en="Holiday Hour Update" data-zh="节假日时间更新">Holiday Hour Update</span></button>
+  <button class="nb" onclick="go(this,'p-rollover')"><span class="t" data-en="Contract Rollover Update" data-zh="合约展期更新">Contract Rollover Update</span></button>
+  <button class="nb" onclick="go(this,'p-product')"><span class="t" data-en="Product Info Update" data-zh="产品信息更新">Product Info Update</span></button>
+  <button class="nb" onclick="go(this,'p-ip')"><span class="t" data-en="IP Redirect" data-zh="IP 重定向">IP Redirect</span></button>
+  <button class="nb" onclick="go(this,'p-adhoc')"><span class="t" data-en="Ad Hoc" data-zh="临时紧急修复">Ad Hoc</span></button>
+</div>
+
+<!-- OVERVIEW -->
+<div class="panel on" id="p-home">
+  <div class="sec-head"><span class="sec-label t" data-en="All update types" data-zh="所有更新类型">All update types</span><div class="sec-line"></div></div>
+  <div class="tw">
+    <table>
+      <colgroup><col style="width:24%"><col style="width:17%"><col style="width:10%"><col style="width:15%"><col style="width:34%"></colgroup>
+      <thead><tr>
+        <th><span class="t" data-en="Type" data-zh="类型">Type</span></th>
+        <th><span class="t" data-en="Executes" data-zh="执行方">Executes</span></th>
+        <th>SLA</th>
+        <th><span class="t" data-en="Tool" data-zh="工具">Tool</span></th>
+        <th><span class="t" data-en="Typical trigger" data-zh="触发时机">Typical trigger</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-gray t" data-en="New Landing Page Dev" data-zh="新落地页开发">New Landing Page Dev</span></td><td><span class="t" data-en="IT team + Nikki" data-zh="IT 团队 + Nikki">IT team + Nikki</span></td><td><span class="t" data-en="5–10 days" data-zh="5–10 工作日">5–10 days</span></td><td>WordPress</td><td><span class="t" data-en="Marketing request" data-zh="市场团队提出">Marketing request</span></td></tr>
+        <tr><td><span class="pill p-blue t" data-en="Compliance Related" data-zh="合规相关更新">Compliance Related</span></td><td><span class="t" data-en="IT (Zhaoyang)" data-zh="IT（Zhaoyang）">IT (Zhaoyang)</span></td><td>ASAP</td><td>WordPress</td><td><span class="t" data-en="Chris (Compliance team)" data-zh="Chris（合规团队）">Chris (Compliance team)</span></td></tr>
+        <tr><td><span class="pill p-green t" data-en="Holiday Hour Update" data-zh="节假日时间更新">Holiday Hour Update</span></td><td><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></td><td><span class="t" data-en="1 day" data-zh="1 个工作日">1 day</span></td><td>WordPress / TDM</td><td><span class="t" data-en="1st of each month" data-zh="每月 1 日">1st of each month</span></td></tr>
+        <tr><td><span class="pill p-amber t" data-en="Contract Rollover Update" data-zh="合约展期更新">Contract Rollover Update</span></td><td><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></td><td><span class="t" data-en="1 day" data-zh="1 个工作日">1 day</span></td><td>WordPress / TDM</td><td><span class="t" data-en="WTI ~10th · KO first week of quarter" data-zh="WTI 约每月 10 日 · KO 每季度首周">WTI ~10th · KO first week of quarter</span></td></tr>
+        <tr><td><span class="pill p-red t" data-en="Product Info Update" data-zh="产品信息更新">Product Info Update</span></td><td><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></td><td><span class="t" data-en="1 day" data-zh="1 个工作日">1 day</span></td><td>HubSpot</td><td><span class="t" data-en="As needed" data-zh="按需">As needed</span></td></tr>
+        <tr><td><span class="pill p-blue t" data-en="IP Redirect" data-zh="IP 重定向">IP Redirect</span></td><td><span class="t" data-en="IT (Zhaoyang)" data-zh="IT（Zhaoyang）">IT (Zhaoyang)</span></td><td>ASAP</td><td><span class="t" data-en="Server config" data-zh="服务器配置">Server config</span></td><td><span class="t" data-en="As needed" data-zh="按需">As needed</span></td></tr>
+        <tr><td><span class="pill p-purple t" data-en="Ad Hoc" data-zh="临时紧急修复">Ad Hoc</span></td><td><span class="t" data-en="Content / IT team" data-zh="内容 / IT 团队">Content / IT team</span></td><td>ASAP</td><td>WordPress / HubSpot</td><td><span class="t" data-en="Errors, typos, urgent fixes" data-zh="内容错误、拼写错误、紧急修复">Errors, typos, urgent fixes</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="sec-label t" data-en="Website ownership" data-zh="网站归属">Website ownership</span><div class="sec-line"></div></div>
+  <div class="tw">
+    <table>
+      <colgroup><col style="width:11%"><col style="width:35%"><col style="width:36%"><col style="width:18%"></colgroup>
+      <thead><tr>
+        <th><span class="t" data-en="Entity" data-zh="实体">Entity</span></th>
+        <th><span class="t" data-en="Website" data-zh="网站">Website</span></th>
+        <th><span class="t" data-en="Languages" data-zh="语言">Languages</span></th>
+        <th><span class="t" data-en="Tool" data-zh="工具">Tool</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="pill p-blue">SVG</span></td><td style="font-size:11px;font-family:'DM Mono',monospace">zeromarkets.com</td><td style="font-size:11px">EN / CN / KO / MN / PT · AR / PK / AE (EN)</td><td style="font-size:11px">WordPress</td></tr>
+        <tr><td><span class="pill p-amber">FSC</span></td><td style="font-size:11px;font-family:'DM Mono',monospace">zeromarkets.com/pt-br<br>zeromarkets.com/es-int</td><td style="font-size:11px">PT / ES / EN</td><td style="font-size:11px">WordPress</td></tr>
+        <tr><td><span class="pill p-green">FMA</span></td><td style="font-size:11px;font-family:'DM Mono',monospace">zeromarkets.co.nz</td><td style="font-size:11px">EN / CN / KO / MN / PT / ES</td><td style="font-size:11px">WordPress</td></tr>
+        <tr><td><span class="pill p-gray">HH</span></td><td style="font-size:11px;font-family:'DM Mono',monospace">hedgehood.com</td><td style="font-size:11px">EN / KO</td><td style="font-size:11px">Trading Data Manager</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-head"><span class="sec-label t" data-en="Translation Team" data-zh="翻译团队">Translation Team</span><div class="sec-line"></div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-name">Sarah</div><div class="card-desc"><span class="t" data-en="Korean — all three sites" data-zh="韩语 — 三个网站">Korean — all three sites</span></div></div>
+    <div class="card"><div class="card-name">Mariana</div><div class="card-desc"><span class="t" data-en="PT — zeromarkets.com/pt-br" data-zh="葡语 — zeromarkets.com/pt-br">PT — zeromarkets.com/pt-br</span></div></div>
+    <div class="card"><div class="card-name">Lorena</div><div class="card-desc"><span class="t" data-en="ES — zeromarkets.com/es-int" data-zh="西语 — zeromarkets.com/es-int">ES — zeromarkets.com/es-int</span></div></div>
+    <div class="card"><div class="card-name">Jonathan</div><div class="card-desc"><span class="t" data-en="CN — all three sites" data-zh="中文 — 三个网站">CN — all three sites</span></div></div>
+  </div>
+</div>
+
+<!-- NEW LANDING PAGE -->
+<div class="panel" id="p-landing">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Marketing team → Jira" data-zh="市场团队 → Jira">Marketing team → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Standard" data-zh="标准周期">Standard</span></strong><span class="t" data-en="5–10 working days" data-zh="5–10 个工作日">5–10 working days</span></div>
+    <div class="chip"><strong><span class="t" data-en="Rush <3 days" data-zh="加急 <3 天">Rush &lt;3 days</span></strong><span class="t" data-en="Team lead approval required" data-zh="需团队负责人审批">Team lead approval required</span></div>
+    <div class="chip"><strong>QA</strong><span class="t" data-en="1 day before go-live" data-zh="上线前 1 天">1 day before go-live</span></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Marketing team" data-zh="市场团队">Marketing team</span></div><div class="step-what"><span class="t" data-en="Jira ticket + brief + Figma assets" data-zh="Jira ticket + 需求说明 + Figma 文件">Jira ticket + brief + Figma assets</span></div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-who"><span class="t" data-en="IT dev" data-zh="IT 开发">IT dev</span></div><div class="step-what"><span class="t" data-en="Build from approved designs" data-zh="按审批设计稿开发">Build from approved designs</span></div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-who">IT QA</div><div class="step-what"><span class="t" data-en="Test across devices + browsers" data-zh="多设备 + 多浏览器测试">Test across devices + browsers</span></div></div>
+    <div class="step nikki"><div class="step-num">04</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Assign, final sign-off → live" data-zh="分配任务、终审上线">Assign, final sign-off → live</span></div></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Scope" data-zh="覆盖范围">Scope</span><div class="sec-line"></div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-name"><span class="t" data-en="Page types" data-zh="页面类型">Page types</span></div><div class="card-desc"><span class="t" data-en="Product, promo, lead gen — all new landing pages" data-zh="产品页、推广页、获客页 — 所有新落地页">Product, promo, lead gen — all new landing pages</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Languages" data-zh="语言版本">Languages</span></div><div class="card-desc"><span class="t" data-en="EN / global + localized (CN, KR, MN, ES, PT)" data-zh="英文/全球版 + 本地化版本（中、韩、蒙、西、葡）">EN / global + localized (CN, KR, MN, ES, PT)</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Devices" data-zh="设备适配">Devices</span></div><div class="card-desc"><span class="t" data-en="Desktop + mobile responsive" data-zh="桌面端 + 移动端响应式">Desktop + mobile responsive</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Testing" data-zh="测试要求">Testing</span></div><div class="card-desc"><span class="t" data-en="Cross-browser + cross-device display" data-zh="跨浏览器 + 跨设备显示一致性">Cross-browser + cross-device display</span></div></div>
+  </div>
+</div>
+
+<!-- COMPLIANCE -->
+<div class="panel" id="p-compliance">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Chris (Compliance) → Jira" data-zh="Chris（合规）→ Jira">Chris (Compliance) → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Executes" data-zh="执行方">Executes</span></strong><span class="t" data-en="IT (Zhaoyang)" data-zh="IT（Zhaoyang）">IT (Zhaoyang)</span></div>
+    <div class="chip"><strong>SLA</strong>ASAP</div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Chris (Compliance)" data-zh="Chris（合规）">Chris (Compliance)</span></div><div class="step-what"><span class="t" data-en="Jira ticket + regulator + reason" data-zh="Jira ticket + 监管机构 + 原因">Jira ticket + regulator + reason</span></div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-who"><span class="t" data-en="Zhaoyang (IT)" data-zh="Zhaoyang（IT）">Zhaoyang (IT)</span></div><div class="step-what"><span class="t" data-en="Implement on affected pages" data-zh="在受影响页面实施修改">Implement on affected pages</span></div></div>
+    <div class="step nikki"><div class="step-num">03</div><div class="step-who">Chris</div><div class="step-what"><span class="t" data-en="Review & confirm" data-zh="审核并确认">Review &amp; confirm</span></div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-who"><span class="t" data-en="All" data-zh="全体">All</span></div><div class="step-what"><span class="t" data-en="Notify group chat" data-zh="群组通知">Notify group chat</span></div></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Common change types" data-zh="常见变更类型">Common change types</span><div class="sec-line"></div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-name"><span class="t" data-en="Footer updates" data-zh="Footer 更新">Footer updates</span></div><div class="card-desc"><span class="t" data-en="Risk warnings, regulatory text, entity disclosures" data-zh="风险提示、监管文字、实体披露">Risk warnings, regulatory text, entity disclosures</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Legal document swap" data-zh="法律文件替换">Legal document swap</span></div><div class="card-desc"><span class="t" data-en="T&Cs, privacy policy, PDS, FSG" data-zh="条款、隐私政策、PDS、FSG">T&amp;Cs, privacy policy, PDS, FSG</span></div></div>
+  </div>
+  <div class="warn-box"><span class="t" data-en="Ticket must state which entity is affected — ASIC, FMA, FSC, or SVG." data-zh="Ticket 必须注明受影响的监管实体 — ASIC、FMA、FSC 或 SVG。">Ticket must state which entity is affected — ASIC, FMA, FSC, or SVG.</span></div>
+</div>
+
+<!-- HOLIDAY HOURS -->
+<div class="panel" id="p-holiday">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Ops team → Jira" data-zh="运营团队 → Jira">Ops team → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Executes" data-zh="执行方">Executes</span></strong><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></div>
+    <div class="chip"><strong><span class="t" data-en="Tool" data-zh="工具">Tool</span></strong>WordPress</div>
+    <div class="chip"><strong>SLA</strong><span class="t" data-en="1 working day · urgent = immediate" data-zh="1 个工作日 · 紧急 = 立即处理">1 working day · urgent = immediate</span></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Ops team" data-zh="运营团队">Ops team</span></div><div class="step-what"><span class="t" data-en="Jira ticket + reason for change" data-zh="Jira ticket + 变更原因">Jira ticket + reason for change</span></div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-who"><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></div><div class="step-what"><span class="t" data-en="Update all languages in WordPress" data-zh="在 WordPress 中更新所有语言版本">Update all languages in WordPress</span></div></div>
+    <div class="step nikki"><div class="step-num">03</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Assign, review EN page & confirm" data-zh="分配任务、审核英文页面并确认">Assign, review EN page &amp; confirm</span></div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-who"><span class="t" data-en="All" data-zh="全体">All</span></div><div class="step-what"><span class="t" data-en="Notify group chat" data-zh="群组通知">Notify group chat</span></div></div>
+  </div>
+  <div class="note"><span class="t" data-en="Missing translation for a new holiday term? Escalate to the local translation team in CRM." data-zh="新节假日词汇缺少翻译？请在 CRM 中升级至本地翻译团队处理。">Missing translation for a new holiday term? Escalate to the local translation team in CRM.</span></div>
+</div>
+
+<!-- CONTRACT ROLLOVER -->
+<div class="panel" id="p-rollover">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Ops team → Jira" data-zh="运营团队 → Jira">Ops team → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Executes" data-zh="执行方">Executes</span></strong><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></div>
+    <div class="chip"><strong><span class="t" data-en="Tool" data-zh="工具">Tool</span></strong>WordPress / TDM</div>
+    <div class="chip"><strong>SLA</strong><span class="t" data-en="1 working day · urgent = immediate" data-zh="1 个工作日 · 紧急 = 立即处理">1 working day · urgent = immediate</span></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Ops team" data-zh="运营团队">Ops team</span></div><div class="step-what"><span class="t" data-en="Jira ticket + rollover date + reason" data-zh="Jira ticket + 展期日期 + 原因">Jira ticket + rollover date + reason</span></div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-who"><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></div><div class="step-what"><span class="t" data-en="Update all languages in WordPress" data-zh="在 WordPress 中更新所有语言版本">Update all languages in WordPress</span></div></div>
+    <div class="step nikki"><div class="step-num">03</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Assign, review EN page & confirm" data-zh="分配任务、审核英文页面并确认">Assign, review EN page &amp; confirm</span></div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-who"><span class="t" data-en="All" data-zh="全体">All</span></div><div class="step-what"><span class="t" data-en="Notify group chat" data-zh="群组通知">Notify group chat</span></div></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Instrument schedule" data-zh="工具合约计划">Instrument schedule</span><div class="sec-line"></div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-name"><span class="t" data-en="WTI crude oil" data-zh="WTI 原油">WTI crude oil</span></div><div class="card-desc"><span class="t" data-en="Around the 10th of each month" data-zh="每月约 10 日">Around the 10th of each month</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="KO indices" data-zh="KO 指数">KO indices</span></div><div class="card-desc"><span class="t" data-en="First week of each quarter" data-zh="每季度第一周">First week of each quarter</span></div></div>
+  </div>
+</div>
+
+<!-- PRODUCT INFO -->
+<div class="panel" id="p-product">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Ops team → Jira" data-zh="运营团队 → Jira">Ops team → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Executes" data-zh="执行方">Executes</span></strong><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></div>
+    <div class="chip"><strong><span class="t" data-en="Tool" data-zh="工具">Tool</span></strong>HubSpot</div>
+    <div class="chip"><strong>SLA</strong><span class="t" data-en="1 working day · data reflects after 2 hrs" data-zh="1 个工作日 · 数据 2 小时后同步">1 working day · data reflects after 2 hrs</span></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Ops team" data-zh="运营团队">Ops team</span></div><div class="step-what"><span class="t" data-en="Jira ticket + field to update + reason" data-zh="Jira ticket + 更新字段 + 原因">Jira ticket + field to update + reason</span></div></div>
+    <div class="step"><div class="step-num">02</div><div class="step-who"><span class="t" data-en="Content team" data-zh="内容团队">Content team</span></div><div class="step-what"><span class="t" data-en="Download → edit → replace in HubSpot" data-zh="下载 → 编辑 → 在 HubSpot 中替换">Download → edit → replace in HubSpot</span></div></div>
+    <div class="step nikki"><div class="step-num">03</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Assign, confirm after 2 hrs" data-zh="分配任务，2 小时后确认">Assign, confirm after 2 hrs</span></div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-who"><span class="t" data-en="All" data-zh="全体">All</span></div><div class="step-what"><span class="t" data-en="Notify group chat" data-zh="群组通知">Notify group chat</span></div></div>
+  </div>
+  <div class="note"><span class="t" data-en="New file must match the original filename exactly before replacing." data-zh="替换前，新文件名必须与原文件名完全一致。">New file must match the original filename exactly before replacing.</span></div>
+  <div class="sec-head"><span class="sec-label t" data-en="Confirmation URLs" data-zh="确认链接">Confirmation URLs</span><div class="sec-line"></div></div>
+  <div class="tw">
+    <table>
+      <colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+      <thead><tr><th><span class="t" data-en="Site" data-zh="网站">Site</span></th><th>URL</th></tr></thead>
+      <tbody>
+        <tr><td>zeromarkets.com</td><td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--blue)">zeromarkets.com/portal/dat/__go.php</td></tr>
+        <tr><td>zeromarkets.co.nz</td><td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--blue)">zeromarkets.co.nz/portal/dat/__go.php</td></tr>
+        <tr><td>hedgehood.com</td><td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--blue)">hedgehood.com/portal/dat/__go.php</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- IP REDIRECT -->
+<div class="panel" id="p-ip">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Ops / Marketing / Legal → Jira" data-zh="运营 / 市场 / 法务 → Jira">Ops / Marketing / Legal → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Executes" data-zh="执行方">Executes</span></strong><span class="t" data-en="IT (Zhaoyang)" data-zh="IT（Zhaoyang）">IT (Zhaoyang)</span></div>
+    <div class="chip"><strong>SLA</strong>ASAP</div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Requester" data-zh="申请方">Requester</span></div><div class="step-what"><span class="t" data-en="Jira ticket + IP range + destination + reason" data-zh="Jira ticket + IP 范围 + 目标 URL + 原因">Jira ticket + IP range + destination + reason</span></div></div>
+    <div class="step caution"><div class="step-num">02</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Notify country head before proceeding" data-zh="执行前通知对应国家负责人">Notify country head before proceeding</span></div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-who"><span class="t" data-en="Zhaoyang (IT)" data-zh="Zhaoyang（IT）">Zhaoyang (IT)</span></div><div class="step-what"><span class="t" data-en="Configure redirect rule" data-zh="配置重定向规则">Configure redirect rule</span></div></div>
+    <div class="step nikki"><div class="step-num">04</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Assign, test & confirm" data-zh="分配任务、测试并确认">Assign, test &amp; confirm</span></div></div>
+    <div class="step"><div class="step-num">05</div><div class="step-who"><span class="t" data-en="Requester" data-zh="申请方">Requester</span></div><div class="step-what"><span class="t" data-en="Notified of completion" data-zh="收到完成通知">Notified of completion</span></div></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Ticket must include" data-zh="Ticket 必填内容">Ticket must include</span><div class="sec-line"></div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-name"><span class="t" data-en="IP range" data-zh="IP 范围">IP range</span></div><div class="card-desc"><span class="t" data-en="Specific IPs or country / region scope" data-zh="具体 IP 或国家 / 地区范围">Specific IPs or country / region scope</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Destination URL" data-zh="目标 URL">Destination URL</span></div><div class="card-desc"><span class="t" data-en="Where the visitor should land" data-zh="访客应跳转至的页面">Where the visitor should land</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Reason" data-zh="原因">Reason</span></div><div class="card-desc"><span class="t" data-en="Regulatory, market launch, or routing logic" data-zh="监管要求、市场上线或流量分配逻辑">Regulatory, market launch, or routing logic</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Timing" data-zh="时间节点">Timing</span></div><div class="card-desc"><span class="t" data-en="Effective date and expiry (if applicable)" data-zh="生效日期及到期日（如适用）">Effective date and expiry (if applicable)</span></div></div>
+  </div>
+</div>
+
+<!-- AD HOC -->
+<div class="panel" id="p-adhoc">
+  <div class="chips">
+    <div class="chip"><strong><span class="t" data-en="Trigger" data-zh="触发方">Trigger</span></strong><span class="t" data-en="Anyone → Jira" data-zh="任何人 → Jira">Anyone → Jira</span></div>
+    <div class="chip"><strong><span class="t" data-en="Executes" data-zh="执行方">Executes</span></strong><span class="t" data-en="Content / IT team" data-zh="内容 / IT 团队">Content / IT team</span></div>
+    <div class="chip"><strong>SLA</strong>ASAP</div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Steps" data-zh="流程步骤">Steps</span><div class="sec-line"></div></div>
+  <div class="steps">
+    <div class="step accent"><div class="step-num">01</div><div class="step-who"><span class="t" data-en="Anyone" data-zh="任何人">Anyone</span></div><div class="step-what"><span class="t" data-en="Jira ticket + issue description + reason" data-zh="Jira ticket + 问题描述 + 原因">Jira ticket + issue description + reason</span></div></div>
+    <div class="step nikki"><div class="step-num">02</div><div class="step-who">Nikki</div><div class="step-what"><span class="t" data-en="Assess priority + assign to content or IT" data-zh="评估优先级，分配至内容或 IT 团队">Assess priority + assign to content or IT</span></div></div>
+    <div class="step"><div class="step-num">03</div><div class="step-who"><span class="t" data-en="Content / IT team" data-zh="内容 / IT 团队">Content / IT team</span></div><div class="step-what"><span class="t" data-en="Fix and verify on live site" data-zh="修复并在线上验证">Fix and verify on live site</span></div></div>
+    <div class="step"><div class="step-num">04</div><div class="step-who"><span class="t" data-en="All" data-zh="全体">All</span></div><div class="step-what"><span class="t" data-en="Notify group chat" data-zh="群组通知">Notify group chat</span></div></div>
+  </div>
+  <div class="sec-head"><span class="sec-label t" data-en="Covers" data-zh="适用场景">Covers</span><div class="sec-line"></div></div>
+  <div class="grid2">
+    <div class="card"><div class="card-name"><span class="t" data-en="Content errors" data-zh="内容错误">Content errors</span></div><div class="card-desc"><span class="t" data-en="Incorrect information, outdated copy, broken links" data-zh="错误信息、过期内容、失效链接">Incorrect information, outdated copy, broken links</span></div></div>
+    <div class="card"><div class="card-name"><span class="t" data-en="Typos & formatting" data-zh="拼写与格式">Typos &amp; formatting</span></div><div class="card-desc"><span class="t" data-en="Spelling mistakes, display issues, layout bugs" data-zh="拼写错误、显示异常、布局问题">Spelling mistakes, display issues, layout bugs</span></div></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function go(btn,id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function setLang(lang, btn){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.t').forEach(el=>{
+    const val = el.getAttribute('data-'+lang);
+    if(val) el.textContent = val;
+  });
+  const desc = document.getElementById('sub-desc');
+  if(lang==='zh') desc.textContent='所有更新均通过 Jira ticket 发起，每张 ticket 必须说明变更原因。';
+  else desc.textContent='All updates are initiated via a Jira ticket. Every ticket must include the reason for the change.';
+}
+</script>
